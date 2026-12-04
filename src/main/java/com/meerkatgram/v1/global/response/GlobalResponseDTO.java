@@ -1,6 +1,8 @@
 
 package com.meerkatgram.v1.global.response;
 
+import com.meerkatgram.v1.global.error.constant.CustomErrorCode;
+
 public record GlobalResponseDTO<T>(
     String code,
     String message,
@@ -11,6 +13,10 @@ public record GlobalResponseDTO<T>(
     //정적 팩토리 메소드
     public static <T> GlobalResponseDTO<T> success(T payload){
         return new GlobalResponseDTO<>(SUCCESS_CODE, SUCCESS_MESSAGE, payload);
+    }
+    //error용 메소드
+    public static GlobalResponseDTO<Void> error(CustomErrorCode customErrorCode){
+        return new GlobalResponseDTO<>(customErrorCode.getCode(), customErrorCode.name(), null);
     }
 }
 
