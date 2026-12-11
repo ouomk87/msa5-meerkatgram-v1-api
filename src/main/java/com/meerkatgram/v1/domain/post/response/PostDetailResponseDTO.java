@@ -9,7 +9,7 @@ public record PostDetailResponseDTO(
     String content,
     String image,
     AuthorResponseDTO author,
-    LocalDateTime createdAT,
+    LocalDateTime createdAt,
     LocalDateTime updatedAt,
     long likeCount,
     boolean liked
