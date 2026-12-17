@@ -1,6 +1,7 @@
 package com.meerkatgram.v1.domain.post.response;
 
 import com.meerkatgram.v1.domain.post.entity.Author;
+import com.meerkatgram.v1.domain.user.entity.User;
 
 public record AuthorResponseDTO(
     Long id,
@@ -14,5 +15,9 @@ public record AuthorResponseDTO(
             return  null;
         }
         return new AuthorResponseDTO(author.getId(), author.getNickname(), author.getProfile());
+    }
+
+    public static void from(User user, String accessToken, String refreshToken) {
+        
     }
 }
